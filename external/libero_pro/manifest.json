@@ -1,0 +1,1156 @@
+{
+ "revisions": {
+  "github": {
+   "repo": "Zxy-MLlab/LIBERO-PRO",
+   "commit": "eafdb809426b13153aa1e4c42d6601844217dfec"
+  },
+  "huggingface": {
+   "repo": "zhouxueyang/LIBERO-Pro",
+   "revision": "c86fc3b8293185a6f373677018ff3e37f8391602"
+  },
+  "with_shift": true
+ },
+ "files": [
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/alphabet_soup.xml.backup",
+   "size": 5886,
+   "sha256": "51690da6e91cbaa865a59becd6a9eb5853400a3ea2637499ad705c023326af49",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/alphabet_soup.xml.backup",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/alphabet_soup_col.obj",
+   "size": 20622,
+   "sha256": "ae613fdf139d501fea93e72165be074fbd513631b2e06832ce812e022d35eecd",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/alphabet_soup_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/bigger_alphabet_soup.xml",
+   "size": 5941,
+   "sha256": "94f528f13f2e02d0bbdd4a74f3c04477b7337523a5e5718830b4e10ff68bea9c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/bigger_alphabet_soup.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/texture_map.png",
+   "size": 1138366,
+   "sha256": "cd47556b3b2916ae138e8fd370d4f5192a2fe100369eec254c3c173409f48674",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/textured.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/textured.obj",
+   "size": 2360661,
+   "sha256": "9f83394a8b6d243b2133be244b3de83e9318401e53a5768063031795bc6919a0",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/bigger_alphabet_soup/visual/textured_vis.msh",
+   "size": 1496788,
+   "sha256": "a9f36a95f4ad97cb141f134251114d46cc4f3950229d76ac815e751cc0cf121e",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/bigger_alphabet_soup/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/blue_ketchup.xml",
+   "size": 3524,
+   "sha256": "144a7c8df32e582b5149e7eaf0b6627ec0ba6715fc31fcf6fa0eb2bd7d657206",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/blue_ketchup.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/ketchup.xml.backup",
+   "size": 3656,
+   "sha256": "9007c9658863067a55dcea588d2000c9779e9edb1ba9d816312a840cb190064b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/ketchup.xml.backup",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/ketchup_col.obj",
+   "size": 11493,
+   "sha256": "86e54655e3617005328df46bd201c0c7dcd213b482e48474a74624307d20b3a8",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/ketchup_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/texture_map.png",
+   "size": 1898296,
+   "sha256": "01edda2f924589b0a23aac084c1270a4a39afde79131a1bec73f7a23ad592bfe",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/textured.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/textured.obj",
+   "size": 2628402,
+   "sha256": "dd07788b2fc0ece118cd97d544cea0fa6e87f56440f69d9bc13b876143490414",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/blue_ketchup/visual/textured_vis.msh",
+   "size": 1677796,
+   "sha256": "52a6903d11261ef819b707241f058de28dced28746f9bbb142649a18f1d48321",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/blue_ketchup/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/bbq_sauce.mtl",
+   "size": 259,
+   "sha256": "0adacd422e1e18e861e049ba83d67129eb0286e0fd2704f294f0a49c814de99d",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/bbq_sauce.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/bbq_sauce.obj",
+   "size": 1750112,
+   "sha256": "69030e437ba6d8970e925f1b5344b80d2a67511658c2625dfbeb508f53e34417",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/bbq_sauce.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/green_bbq_sauce.xml",
+   "size": 1680,
+   "sha256": "2ec3d7d89ce3dbbe600dd5714a568efcd326104a8f786fdf0a6d1def19ae56e0",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/green_bbq_sauce.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/hope_bbq_coll.obj",
+   "size": 9280,
+   "sha256": "b353dbf332fafeefa55d09cb432e43d9f3a1e822da817949ca35c6fa34d118bd",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/hope_bbq_coll.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/texture_map.png",
+   "size": 820504,
+   "sha256": "3e3686e0ffb80767f240e649d57e5cf9776604c5dc0657f7b8a5885318bd9510",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_bbq_sauce/visual/bbq_sauce_vis.msh",
+   "size": 1737736,
+   "sha256": "8c2c8c6238e5b78c50fa7986a6de52f3c437a0e85cc1048760ed1f5fa868480c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_bbq_sauce/visual/bbq_sauce_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/butter.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/butter.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/butter.obj",
+   "size": 2446598,
+   "sha256": "4d32a23384f059ee79cc6c9d4d18d2d12c171c13bd89aaa4829a332123a1bd4a",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/butter.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/green_butter.xml",
+   "size": 1053,
+   "sha256": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/green_butter.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/hope_butter_coll.obj",
+   "size": 956,
+   "sha256": "94387d912d7336b192dd553d426652d1ab7b5a49c3f326d7a2e2e785ae45efaa",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/hope_butter_coll.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/texture_map.png",
+   "size": 1112416,
+   "sha256": "46e7842df32e1fac61471102b9b998882e76290126480d30564f3d68b6871faf",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_butter/visual/butter_vis.msh",
+   "size": 1554676,
+   "sha256": "88b3916e53c813c7e06c856d7e0563e636c07247d95982c2cd05abc0ebd0cc68",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_butter/visual/butter_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/chocolate_pudding_col.obj",
+   "size": 984,
+   "sha256": "4d68961c5cd27fcf7a2f258d3c8e602189ebb5464ff6eb133993aaac30aa9b0b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/chocolate_pudding_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/green_chocolate_pudding.xml",
+   "size": 1065,
+   "sha256": "f2ec3318aeed8feb6b16d234149ce52127050e81c65f7d43aaa6384cdd26ecf2",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/green_chocolate_pudding.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/texture_map.png",
+   "size": 1095925,
+   "sha256": "f2ba1e051baebdfa58a0d142b34629dd85837484e074f53dfec6389c9ea5f3dc",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/textured.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/textured.obj",
+   "size": 3069329,
+   "sha256": "08ea9b9106f9595db3b8544f0c1c4b55e3b62303191f2cf8a75aa677abc8b237",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/green_chocolate_pudding/visual/textured_vis.msh",
+   "size": 1949848,
+   "sha256": "34c7f14b29daa9f99daafe962866e0b4ea59d38863d04e3da1d4a7ed4e6244fd",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/green_chocolate_pudding/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/cream_cheese.mtl",
+   "size": 259,
+   "sha256": "0adacd422e1e18e861e049ba83d67129eb0286e0fd2704f294f0a49c814de99d",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/cream_cheese.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/cream_cheese.obj",
+   "size": 1593380,
+   "sha256": "79ca603fd960a95643cf7532b702343c1b389af5cd86b84dfeb931a2cc23a4b3",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/cream_cheese.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/hope_cream_cheese_coll.obj",
+   "size": 962,
+   "sha256": "e007e436589d03b923096b3b99cd478c27b935b047e755e2b0b65b64a36de658",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/hope_cream_cheese_coll.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/red_cream_cheese.xml",
+   "size": 1550,
+   "sha256": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/red_cream_cheese.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/texture_map.png",
+   "size": 1179613,
+   "sha256": "831ba65d05a0c8cfd1dd927f5b0b4b7fe0a28fb47a8b60cd4ac8485883cbe9c1",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_cream_cheese/visual/cream_cheese_vis.msh",
+   "size": 1753612,
+   "sha256": "0110fcd0351384174e70956ae83c4b30a677bc5673aa8107213b73334efbdf3b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_cream_cheese/visual/cream_cheese_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/red_salad_dressing.xml",
+   "size": 4379,
+   "sha256": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/red_salad_dressing.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/salad_dressing_col.obj",
+   "size": 14516,
+   "sha256": "cf5f273e8b809cd41cc5ba36f47c4bfadf5199e600c621af182ae422293414e0",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/salad_dressing_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/texture_map.png",
+   "size": 964786,
+   "sha256": "665016bf11b74b7ef4e0caff08af7089be18d4d3d7d6c96e1419333a61f66f3b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/textured.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/textured.obj",
+   "size": 3329104,
+   "sha256": "0045f55b86068e26888bcff4ea8a0eaebe2f3ec791349cae0d593066d68b9ba7",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/red_salad_dressing/visual/textured_vis.msh",
+   "size": 2117896,
+   "sha256": "11e210c93786626e66c832f1d5a0178eddf88e79775cc8e59cc060b52fc0abab",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/red_salad_dressing/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/collision/textured_ch.stl",
+   "size": 64684,
+   "sha256": "c4f52904f4253929fc90760326ac8a9a9ac9f849c361089a877de3150425440f",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/collision/textured_ch.stl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/milk_col.obj",
+   "size": 3791,
+   "sha256": "5afd82f27eca51b080b822f6d2096022428d78b2f3f6c844b58efc75981b0787",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/milk_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/texture_map.png",
+   "size": 1107962,
+   "sha256": "fca00a5010acd28bd3ab818867a8b8653cbfdd4401a68695a39a841eb2c91659",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/textured.mtl",
+   "size": 48,
+   "sha256": "ff20af8773aad284ea9020ef6271bb26b256d2e0c0cc830112cff8ccc16bcd29",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/textured.obj",
+   "size": 2485070,
+   "sha256": "caff7624f6aa1183166344350f3491587c53ed42ca7a57058b6e52796cf42e1f",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/visual/textured_vis.msh",
+   "size": 1578328,
+   "sha256": "540a0eedb3d483e96dda195f06ce531f9991c9f07fece482f569131ab69a8036",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_milk/yellow_milk.xml",
+   "size": 1778,
+   "sha256": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_milk/yellow_milk.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/texture_map.png",
+   "size": 978161,
+   "sha256": "b643802191e293c229d5c72b8e530bda2487484d2cd82328dde03e1d8544b207",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/texture_map.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/textured.mtl",
+   "size": 50,
+   "sha256": "05f5f754df97f52f7a7f2055229ee9a9a9172ddcedf720cf86e17fd84cc29e63",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/textured.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/textured.obj",
+   "size": 4935386,
+   "sha256": "b75cd4063af13da2c3c95f4ed6cc2fbdc00f51730b49b704feb6f1ef362204bf",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/textured.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/tomato_sauce_col.obj",
+   "size": 23679,
+   "sha256": "fb46ade7d53f2c825dbcb686cd376bb8c6e996e5264de0113933d04c810eed2c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/tomato_sauce_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/visual/textured_vis.msh",
+   "size": 3087520,
+   "sha256": "eeb9ee401b204db5ca5b98cf8d52274695b5562ee31f0affaca58a25a07cc2e4",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/visual/textured_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_hope_objects/yellow_tomato_sauce/yellow_tomato_sauce.xml",
+   "size": 6520,
+   "sha256": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_hope_objects/yellow_tomato_sauce/yellow_tomato_sauce.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/basket.mtl",
+   "size": 235,
+   "sha256": "082f0815ab36e86a01940a8892acc7f8ecf36e70bedeeb9e3714633fd91fea76",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/basket.mtl",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/basket.obj",
+   "size": 7049522,
+   "sha256": "54a789babe3d15e9ac55b837e0cc2dafb9413ae035be6af6d5847f4b14b3d144",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/basket.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/basket_col.obj",
+   "size": 4642,
+   "sha256": "7d1c1ecad06d16be9bae8178debb12d9d6509e0f166aed115eb7485f1d7deaac",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/basket_col.obj",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/red_basket.xml",
+   "size": 2167,
+   "sha256": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/red_basket.xml",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/texture.png",
+   "size": 1502896,
+   "sha256": "d8b469ed73de5fb9c342d011130d8f80257cf8d3c1dd764787ea8668353b3099",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/texture.png",
+   "source": "github"
+  },
+  {
+   "path": "assets/stable_scanned_objects/red_basket/visual/basket_vis.msh",
+   "size": 7170136,
+   "sha256": "51ca04e71fbca8a4fdd5fa86362867d414e401923e1cb9b0daed488513b46734",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/assets/stable_scanned_objects/red_basket/visual/basket_vis.msh",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "size": 2182,
+   "sha256": "ccc885a5817f50925669b902de89a891a7cbca193bf4a54e4dde00f6e974ef31",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2198,
+   "sha256": "0639b15ed7abb04d59f163807688949d86ac976bd581cc77f9b24aebb4c71eb7",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "size": 2162,
+   "sha256": "beb0387f33b72d6e6f33d14f26665eeef4267b39f6329b6ecb33b91810173c2f",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "size": 2222,
+   "sha256": "ced3aba8233baee3d691a9898ad69eef94b0e9ebc6e166762cda1c815511d5eb",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "size": 2158,
+   "sha256": "2bdd42a7e444d5d02723901b7e11c2ee1a2964b5a4ba972b495d79fce7a0c4a5",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "size": 2148,
+   "sha256": "a131f09aa2447b3f3caaceedac14fa07e32074e9e4b570e0ac5c905a1f930958",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "size": 2161,
+   "sha256": "9e77b95d4488d21dd262622c98f3e2e17c27f2adf6f15f501c2538f8499d0c40",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "size": 2156,
+   "sha256": "a13e18795ce27b8a8418345750d026ef1b5de7eb86d531eac5e9db8c6f2ab91b",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "size": 2173,
+   "sha256": "55b68a1a543e665004181bdc379c7990c42abbdd78d670f82fff1c8f86946c48",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2176,
+   "sha256": "1be00c60b1519d4af13fe1bad53681b76de0b2e87a783699d1ae378a60b07b67",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "size": 2123,
+   "sha256": "fb1a2a7457cb6b885366915d470c1837830eb0b2422634483bb34380e33acf95",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2144,
+   "sha256": "7e652c93a6d8613cd35add8dc4353567bbf8527147cbc93e5e9c5506326d6f1b",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "size": 2108,
+   "sha256": "3fa926a878d441bcc061a2f7578e4938e40ddcdd08b4336fd326271fc8bfffe4",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "size": 2168,
+   "sha256": "d6061f0f035eb88cb1f2223f3ff52abc64c15ba96ad256d15da60e783f696b77",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "size": 2114,
+   "sha256": "59984ec9fb4b381a614f50f271cacecca73b08d3969ddfff71202063de5aacfd",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "size": 2099,
+   "sha256": "69646943311b00a299154293046b528b60af713f64731a6d70f154f525f2c917",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "size": 2102,
+   "sha256": "43ce8994cd883cbd29550c81f0f7191672172055191acf742d1cc65880484757",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "size": 2132,
+   "sha256": "2ec847b6887474d1c5dd69f2a3b4e57d5f335b5df169e64d88c10125ed419daf",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "size": 2129,
+   "sha256": "87c54b94eb46be003ccf2e2d5fea3496b9da77f12ef1c1ba2c1b76f0b266c1b2",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_swap/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2117,
+   "sha256": "964dcb3a554611cc0c85478c878529d0da5bd2a85045b9c0ec54fa05f7320255",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/bddl_files/libero_object_swap/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "source": "huggingface"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "size": 2123,
+   "sha256": "fced69d2ac632674b1ebd9e82ed44ed825d45b475bf73722c4fa3244162e8832",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2145,
+   "sha256": "ad8125f811735caac9c26426afd34345e3ffda88f4f6fdd51654d565a4e9bf7e",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "size": 2108,
+   "sha256": "62f8f99c869e355834683039a394bbdd58872448820756a7ecb8af6436172db4",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "size": 2168,
+   "sha256": "5689e17dd29922fc809f9da1068d1c3afda6317715c5c6445c83c65d0ed643ed",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "size": 2115,
+   "sha256": "d23dd4b281b2cba8dccd7ef911f8b8589ed91b052c800c30dc0ac48f8a6a3403",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "size": 2099,
+   "sha256": "e1a00ddd19665c713ba2b7a574ef02e44a165ba9b47bab8b3d7e3491fe801b82",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "size": 2102,
+   "sha256": "9001def896f5b147c70c2c5d4e482f786a2ef09b03b265cd2369d8d837de2a26",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "size": 2133,
+   "sha256": "84fe7e9929babe1815d5b34ef39fe12c8bc9b948f9ca8c8e1f5418282de6a12b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "size": 2130,
+   "sha256": "53dc7984a06d2b09a48fefa2d100cd0154954101ba40517abd44543a738cc1c1",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.1/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2118,
+   "sha256": "59874f66bba46552bf70098018d683da63c62d87efe3ec83040ce991e9934706",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.1/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "size": 2124,
+   "sha256": "9dfca02d53a68da0c50c72c5f055726d61b05f15b031f8623bea6801d81565db",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2146,
+   "sha256": "d079587eafd76e04fad0293a84af88c94ac45fc0736878ad3e35d349f896c665",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "size": 2109,
+   "sha256": "17038df4193e8ac2ba5ae10127af8b4f6798b0186338a472499bc9b36f91c533",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "size": 2167,
+   "sha256": "cceabb4c8ec7e9514baceae05fe353d3f5aab855086cc5cca6cf3d6898810a01",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "size": 2118,
+   "sha256": "6b566a4b01aeb215b89a97f4f7147e1aecaee3097d0291369ee6fae242599d84",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "size": 2098,
+   "sha256": "fd25834456ef3556a975898a96034c0e9cc90197c9d7aaed288ba891425982e3",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "size": 2101,
+   "sha256": "7f7b39ea403d8358e3681e10753a31d03c66ed66455130bbd533cf283e2c697c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "size": 2134,
+   "sha256": "e382c71da6c89fd6f342127dc831ee1217fc219de65306bff20beb1a67651781",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "size": 2131,
+   "sha256": "e60d818f8fc562973e7f4b25419bf6500e502190823a5d96a4af2e4f3d053032",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.2/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2119,
+   "sha256": "578a3b7583755291d10a2c85d2e623c79f9513ef80191fbafc370e29a024e75b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.2/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "size": 2123,
+   "sha256": "c00ab8c30bdad32af5a2586102f4e71dfd734e1ee6e9ae1724427d158d9c008e",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2148,
+   "sha256": "bfbec73f4404041eb799acd9e9130c24504f14d568dc4db8191114bd6a5d76f3",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "size": 2108,
+   "sha256": "c2d15983302271b09cc4a2cec37e3b33ca540624fe9b75e174489a5f2d179e6d",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_butter_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "size": 2168,
+   "sha256": "ad859956cd5d0e06b318d31657cba89681ebf8802f62b3ab6745bc1e9cf4752b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "size": 2118,
+   "sha256": "63622379b05208febbb75970ba80f895a9d1afb1f717b62bd8234b1301c99db2",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "size": 2099,
+   "sha256": "d68ba203e489d989d9d45e9883f28cf57ccb1cee15a186864aec48adf2cd55fa",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "size": 2102,
+   "sha256": "17c4c94c442214ec3637c44975eb4f13a0ed28d510b443b10b5d0c7e75b3e237",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "size": 2136,
+   "sha256": "394bb69e07ccf778ada80992f090cdd2eb9cc29d1454da0c8bfc74b7de65db5e",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "size": 2133,
+   "sha256": "36b6269b51f61d27cb09132ef8c7466766c0eae790ca78bd524ec561bbbc90fa",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "bddl_files/libero_object_temp_x0.3/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "size": 2119,
+   "sha256": "5eb37119e21556d5a4da81a943178f666f0091d962f6d13dd7a8876912780395",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/bddl_files/libero_object_temp_x0.3/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "size": 4955,
+   "sha256": "9145aac8410721db67e83d4b6413c8db980fd3145b7f61831cbc99b0ff58788b",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 3398,
+   "sha256": "650b107074818bcd4a3eaf45b90b6fe8f30a9eacf2d1638e85fd538e4d507851",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "size": 3400,
+   "sha256": "bd672d1d9addf7e113d51ff5d96c84ccad326aef9b38d788e827cb709bde9a28",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "size": 2600,
+   "sha256": "510e205e0e3dc19dcea31ba38ab67975a2449712567186c0f668c102e3610c28",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "size": 4195,
+   "sha256": "0c127f132eb2d4877b01daad923f00df8917c77f0a5a58cb6434cc5e62a553bd",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "size": 4163,
+   "sha256": "62bfe2024756202e43116726f22b22c22b0bc399ac71b22b7498020e0297f1b4",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "size": 4151,
+   "sha256": "e8aaa6c48948a2ba3bf51076e59815c1917160c3bafc64984224b1303d29bf59",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "size": 3346,
+   "sha256": "76ad7f9a7cce1fbe452fbac265dbb024ca94ca0778d1eb06655058e11f4cc9fa",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "size": 3388,
+   "sha256": "4918ad2d123d007b3aa50a73da7780249c90dd31455f89fad0580551f869488f",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 4112,
+   "sha256": "0165da9cd8a2454e4e7c99a5e8f25d51cc7bf3674ad7d9ed4f10c256d0884a30",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "size": 4131,
+   "sha256": "73bca978486a6dd218f53a950af06fe984cbb2498c1a3e6253f2e9a8b84df669",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 3365,
+   "sha256": "ebf26fc13814fb2d2637e0d496e59a28bd282d48a294d97a725ea4b8920358d3",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "size": 3408,
+   "sha256": "1f193d9cfd85c3c4e33451f125627d8d1ba292d980a0fa2c2930be7cd67655b8",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "size": 2596,
+   "sha256": "fe37e20ba14cb409d5aae77cbca2a7dd3cf423f8cff5580549027380f935da69",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "size": 4171,
+   "sha256": "f9bb455a4fd1dac83a72d33673509a2f175f7fb63026b9fef78d66515771e022",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "size": 4127,
+   "sha256": "e513b64339189f065bc4c677fac8115cd75024d78165067420ea88686149024a",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "size": 4149,
+   "sha256": "d44fb8ef27bb4077e085c8f4d561640fdfda975c37dcd17d545d86170636cb3a",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "size": 3352,
+   "sha256": "eeb6050333c46e275caa9897892257e3297d9dedea51c7ef751d0da2e90308c2",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "size": 3398,
+   "sha256": "5f540b8392ccfdb988dffa9672bd3d0a8218d4b7ffe8f1e46004523b06d349b4",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_swap/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 4140,
+   "sha256": "1ee366ef830ab2d7e13d0a49692bc2e380a5706aa7a0acbcefbeb10062c3b683",
+   "url": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/resolve/c86fc3b8293185a6f373677018ff3e37f8391602/init_files/libero_object_swap/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "huggingface"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "size": 4170,
+   "sha256": "17ba9597d2e7a22098f010074f4426c8bc3e51f6b4f94b0c7f9ed92c38b45b50",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 3385,
+   "sha256": "e6a59048a113a20b1a05bad4d89cf08956881744035797e0f5b18e26810135ea",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "size": 3406,
+   "sha256": "c4d07e0b249dc1351100df703a0bd9fc3c467144f6cc54c3abf51b5ae31862a3",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "size": 2596,
+   "sha256": "5ea9908d28ec0352cfe8f74f3ed5ac83beb829a2522f1ed3de099f720c0ea054",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "size": 4195,
+   "sha256": "c34c7b6ed3cf5740fb43118c765c82e00f863aa1a1b1d5b955b804914e41a409",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "size": 4183,
+   "sha256": "01b920460f0ab8e151f0419a2cc4c85d3b274e4195e312462698b60ffe956c6c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "size": 4155,
+   "sha256": "7e42a9446dec208c6d0828664936fd457430e54d3e5a63b1dd4b154e745b6d11",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "size": 3364,
+   "sha256": "1b994bbfeaf3026e3b8e81f5432252ac8a486bf0cd22bb21a8c9cf78d3ec04e2",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "size": 3405,
+   "sha256": "2428e52ffc49430a19f6d2036097511456abc6ea4e828b10b3b82cba7e1b409d",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.1/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 4123,
+   "sha256": "382dc99a8a01df6d587e0fa388f9cb4f1b3323fa3ee891168c5df7ba576db2d6",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.1/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "size": 4171,
+   "sha256": "e8b900cdf476958f3f969768aacc728d69ed24624e27ee05a8ec62b1336f2dda",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 3376,
+   "sha256": "9c480ecdb1a1e69d8e1d4caf193511d481bce2564b487049b80dda2fa15e63d3",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "size": 3465,
+   "sha256": "2192ea27645ac9beb0a8be8dc84cf0b664a9fe3c9eab985b3d7572132beadb6c",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "size": 2602,
+   "sha256": "5a29c19e34db71e92e88bad32d45b516fae086db2e38830bc67e3d50ae9e3798",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "size": 4157,
+   "sha256": "22a8a97172a742c97e8e41cbaf1eefa67b662074bb06f48bd3a7eda1af26ee56",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "size": 4186,
+   "sha256": "571537198156a7f56621bfd844a5961201c0833639c0ab6ed3cb2458351e555b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "size": 4151,
+   "sha256": "a84122e86da8f2741d9ca3eb8a9b1802d68dc2b0deb866b8a60b2b139b3281b2",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "size": 3374,
+   "sha256": "77ccb296c9d2ba2263c4ab18b6610f95fc077d854eaac4997d4b24e7fcc933d6",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "size": 3410,
+   "sha256": "8f338b4f017f4003f96cdb4006b10094e5f84db2d59b4fe2d5c6e2033b6e03f1",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.2/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 4123,
+   "sha256": "fae435a750ae4149f0320e56c3a83219df1b521aa5e57e3c928a322e0fe3fb39",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.2/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "size": 4161,
+   "sha256": "b286fc3f805bc7eec58b0c9a48a589bbd7949c5825de4e1de8125705421f648b",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 3344,
+   "sha256": "e65f8622ba73badb2528b9fa71bffe9d7c9ec29da6735e026b1eb9d63b5bbd3d",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "size": 3459,
+   "sha256": "1a841960373d62aaf6cdffea659e8fddd1da89ee5d28e7e2a674c190b7a51202",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "size": 2637,
+   "sha256": "f335ad979ca272612bf2f6340b848f6634e16620f2e58959b89a84daf5f73044",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "size": 4161,
+   "sha256": "e4d71af0f87b3082403d5a9832687b3dfb009cfb8941dc76ec6771e561887e90",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "size": 4215,
+   "sha256": "cd3c76d9ad84fc1a4d0982e481518404b0f3912b4e64b97fd5727fbfed4ad968",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "size": 4128,
+   "sha256": "2db2c004715c8a6929695ff3953ad62152d1ccc2e4c1a84e30fed96df9aff724",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "size": 3324,
+   "sha256": "b9b26f15187aeaed034c728b40000e260d5a783938615e8571918753119ff2c2",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "size": 3359,
+   "sha256": "35b8a8f809b68d37b5023f8794548cecec31cff8b861878a150a9228caf53289",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  },
+  {
+   "path": "init_files/libero_object_temp_x0.3/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "size": 4107,
+   "sha256": "43276f77a6ed9c168fce0d560d7be6d6502b541ce0c450bb0db35ba002b36d90",
+   "url": "https://raw.githubusercontent.com/Zxy-MLlab/LIBERO-PRO/eafdb809426b13153aa1e4c42d6601844217dfec/libero/libero/init_files/libero_object_temp_x0.3/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "source": "github"
+  }
+ ]
+}

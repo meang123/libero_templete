@@ -1,0 +1,96 @@
+{
+ "cell": "A-design",
+ "combo_levels": null,
+ "compare_id": "",
+ "decisions": [
+  "D-153"
+ ],
+ "inputs": {
+  "cell": "A-design",
+  "code_sha256": "d5dfe57ecb499ab7179c3e6beb01bcfa019c48aacdcb278f57454547ba07beb8",
+  "files": {
+   "openpi/third_party/libero/libero/libero/bddl_files/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl": "024978e9e8f43a49b49d0965f4f426d364ce056307f0fcf5733dc4682fac437a",
+   "openpi/third_party/libero/libero/libero/init_files/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init": "6f6793ee550419a4a79dcb6ac83a9ba7bbf5e76e92fef26b82b6a7a10f72b04a"
+  },
+  "ops": [
+   {
+    "arg": "new_salad_dressing",
+    "kind": "design"
+   }
+  ],
+  "oracle": "auto",
+  "tasks": [
+   2
+  ]
+ },
+ "inputs_sha256": "6a29ecd4f4c159bd744df5a52148ab7f450518e5d4839de97abca7dc323e8653",
+ "kind": "built",
+ "ops": [
+  {
+   "arg": "new_salad_dressing",
+   "kind": "design"
+  }
+ ],
+ "source": "",
+ "tasks": {
+  "2": {
+   "bddl_sha256": "8f72de801f5a628e980e61b2a0d137287bb73271c2c9263700f46f79cb19f000",
+   "init_sha256": "90012e075100dc3e9ebec289168b5e4be5c64625c0afe9258c84bd2e843ca6f8",
+   "n_init": 50,
+   "report_sha256": "5372693c2575a1c941d9cb6016f29c2348bcbd95f2922580b9d375647e31b7c2",
+   "usable": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ]
+  }
+ },
+ "team_axis": 2
+}

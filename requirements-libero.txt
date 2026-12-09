@@ -1,0 +1,44 @@
+# Runner side of libero_template_kit: Python 3.8 (3.8.20 here) and LIBERO commit f78abd6
+# (github.com/Lifelong-Robot-Learning/LIBERO), which is put on PYTHONPATH, not installed from this list.
+# Versions observed on the authors' machine (importlib.metadata in the LIBERO environment, 2026-12-09), limited to
+# what the runner imports (LIBERO envs, robosuite, mujoco and the kit's own modules) and their install requirements.
+# Not needed and left out: torch, torchvision, torchaudio, nvidia-*, openpi-client, tyro, imageio, imageio-ffmpeg,
+# and LIBERO's training-only packages (hydra-core, wandb, transformers, robomimic, einops, thop).
+# Checked 2026-12-09: this list plus pytest installs into a fresh Python 3.8.20 environment (uv venv, no torch) and the kit's
+# libero_config, verify_cells, tests, fake-adapter run and summary all work there with LIBERO on PYTHONPATH; nothing was missing.
+# The tests also need pytest, which the observed environment does not have.
+numpy==1.22.4
+mujoco==3.2.3
+robosuite==1.4.1
+bddl==1.0.1
+PyYAML==6.0.2
+PyOpenGL==3.1.7
+glfw==1.12.0
+absl-py==2.1.0
+etils==1.3.0
+opencv-python==4.6.0.66
+pillow==10.4.0
+scipy==1.10.1
+numba==0.53.1
+llvmlite==0.36.0
+termcolor==2.4.0
+pynput==1.7.7
+evdev==1.7.1
+python-xlib==0.33
+six==1.17.0
+matplotlib==3.5.3
+cycler==0.12.1
+fonttools==4.55.3
+kiwisolver==1.4.7
+pyparsing==3.1.4
+python-dateutil==2.9.0.post0
+packaging==24.2
+easydict==1.9
+future==0.18.2
+gym==0.25.2
+cloudpickle==2.1.0
+importlib-metadata==8.5.0
+importlib-resources==6.4.5
+zipp==3.20.2
+typing-extensions==4.12.2
+setuptools==75.3.0
