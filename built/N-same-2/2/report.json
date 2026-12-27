@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "ebd40a072ca02985d83996ffc0b3b78ccf7b6aa421a27ef84575869f64466bc2",
+ "bddl_sha256": "cd3d63b61b61e5c81cca6f5fc7f2d8f28e508549988595a94116db336549c2b3",
  "cell": "N-same-2",
  "init_sha256": "c3cb4ab2d1e71e97dd0cd8719f9fbc918995bb678a345d71c4652f461dfc97fd",
  "init_states": [
@@ -1407,7 +1407,7 @@
    "usable": true
   }
  ],
- "language": "Pick the salad dressing and place it in the basket",
+ "language": "put both salad dressings in the basket",
  "new_objects": [
   "salad_dressing_2"
  ],
@@ -1418,14 +1418,14 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the salad dressing and place it in the basket",
+ "prompt": "put both salad dressings in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
   "salad_dressing_1",
   "salad_dressing_2"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "salad_dressing_1",
  "task": 2,
  "task_stem": "pick_up_the_salad_dressing_and_place_it_in_the_basket",

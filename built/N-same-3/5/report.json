@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "09da2952e91afea6abe489b866f1c0b968be71d3b160e805025796cf64f70fec",
+ "bddl_sha256": "cdfd6e640c9da4f8bf04706154704168017dd7b9077a18248e86b23754f9eb85",
  "cell": "N-same-3",
  "init_sha256": "4726e69ce8ef4be9fe411be9c6f9801456f3fa04b7c78246a7b2bee430c80f6a",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the tomato sauce and place it in the basket",
+ "language": "put all three tomato sauces in the basket",
  "new_objects": [
   "tomato_sauce_2",
   "tomato_sauce_3"
@@ -1417,7 +1417,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the tomato sauce and place it in the basket",
+ "prompt": "put all three tomato sauces in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1425,7 +1425,7 @@
   "tomato_sauce_2",
   "tomato_sauce_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "tomato_sauce_1",
  "task": 5,
  "task_stem": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",

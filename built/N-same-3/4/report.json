@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "2752bb5c6e733e81ab07f68489e05c8c81378a06148886052c6d875b416760f6",
+ "bddl_sha256": "37fc4cbd4ba33c5300d0567742a3b85aab3cdea931178274200a755a120b909f",
  "cell": "N-same-3",
  "init_sha256": "f4483ecfd515193f08bea05bf67c6666f4187b74d0000c8413f80f2afa2e5a04",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the ketchup and place it in the basket",
+ "language": "put all three ketchups in the basket",
  "new_objects": [
   "ketchup_2",
   "ketchup_3"
@@ -1417,7 +1417,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the ketchup and place it in the basket",
+ "prompt": "put all three ketchups in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1425,7 +1425,7 @@
   "ketchup_2",
   "ketchup_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "ketchup_1",
  "task": 4,
  "task_stem": "pick_up_the_ketchup_and_place_it_in_the_basket",

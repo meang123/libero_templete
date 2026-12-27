@@ -76,6 +76,13 @@ def test_success_stops_mid_batch():
     assert result["steps"] == 4 and result["chunks"] == 1 and len(_steps(env)) == 14
 
 
+def test_first_step_in_the_basket_is_kept_per_goal_object():
+    goal = GOAL + [["in", "alphabet_soup_2", "basket_1_contain_region"]]
+    env = FakeEnv(OBJECTS + ["alphabet_soup_2"], goal, events={12: ("put", "alphabet_soup_2")})
+    result = _run(env, Client(env))
+    assert result["success"] is False and result["first_in"] == {"alphabet_soup_1": None, "alphabet_soup_2": 3}
+
+
 def test_env_exception_is_a_failure_with_the_old_termination():
     env = FakeEnv(OBJECTS, GOAL, events={12: ("raise", "mujoco went unstable")})
     result = _run(env, Client(env))
@@ -88,7 +95,7 @@ def test_env_exception_in_the_wait_steps():
     client = Client(env)
     result = _run(env, client)
     assert result == {"success": False, "termination": "env_exception: early", "steps": 0, "chunks": 0,
-                      "actions_per_request": None, "objects_start": None}
+                      "actions_per_request": None, "objects_start": None, "first_in": {"alphabet_soup_1": None}}
     assert client.requests == []
 
 

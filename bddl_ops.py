@@ -176,9 +176,10 @@ def parse(text: str) -> dict:
 
 
 def target_instance(parsed: dict) -> str:
+    """The first goal object; a goal over several objects must name copies of one kind."""
     goal = parsed["goal_objects"]
-    if len(goal) != 1:
-        raise ValueError("expected one goal object, got {}".format(goal))
+    if len({dict(parsed["objects"])[o] for o in goal}) != 1:
+        raise ValueError("expected one kind of goal object, got {}".format(goal))
     return goal[0]
 
 
@@ -255,6 +256,16 @@ def add_object(text: str, instance: str, category: str, region: str, rect: Rect)
     _set_objects(tree, groups)
     init = _section(tree, ":init")
     init.append(["On", instance, "floor_" + region])
+    return render(tree)
+
+
+def require_all(text: str, instances: Sequence[str]) -> str:
+    """The goal becomes: every one of these objects is in the container (LIBERO checks all goal atoms)."""
+    p = parse(text)
+    container = container_instance(p)
+    tree = to_tree(text)
+    _section(tree, ":goal")[1:] = [["And"] + [["In", o, container + CONTAIN_SUFFIX] for o in instances]]
+    _section(tree, ":obj_of_interest")[1:] = list(instances) + [container]
     return render(tree)
 
 

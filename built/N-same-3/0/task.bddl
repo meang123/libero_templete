@@ -1,6 +1,6 @@
 (define (problem LIBERO_Floor_Manipulation)
   (:domain robosuite)
-  (:language Pick the alphabet soup and place it in the basket)
+  (:language put all three alphabet soups in the basket)
     (:regions
       (bin_region
           (:target floor)
@@ -86,6 +86,8 @@
 
   (:obj_of_interest
     alphabet_soup_1
+    alphabet_soup_2
+    alphabet_soup_3
     basket_1
   )
 
@@ -102,7 +104,7 @@
   )
 
   (:goal
-    (And (In alphabet_soup_1 basket_1_contain_region))
+    (And (In alphabet_soup_1 basket_1_contain_region) (In alphabet_soup_2 basket_1_contain_region) (In alphabet_soup_3 basket_1_contain_region))
   )
 
 )

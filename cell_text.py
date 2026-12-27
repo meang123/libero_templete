@@ -11,6 +11,7 @@ import template_cells as T
 from template_cells import Op
 
 HUE_FMT = "{}_hue{:03d}"
+HOW_MANY = {2: "both", 3: "all three"}  # as LIBERO-10's "put both moka pots on the stove" (D-176)
 
 
 def _language_name(category: str) -> str:
@@ -30,7 +31,7 @@ def cell_bddl(official: str, task: T.Task, ops: Sequence[Op],
     Returns the text and `info`: target instance, success objects (target and its copies), source_of (new instance ->
     official instance or None), mesh_changed (instances whose shape differs from the official one), new_objects, support,
     removed, distractors before/after, shift_dx, language (the BDDL's own sentence) and prompt (what the policy gets:
-    LIBERO's file-name style, unchanged unless the target type changes).
+    LIBERO's file-name style, unchanged unless the target type or the number of targets changes).
     """
     text = official
     p0 = B.parse(official)
@@ -40,6 +41,7 @@ def cell_bddl(official: str, task: T.Task, ops: Sequence[Op],
     source_of = {n: n for n, _ in p0["objects"]}
     info = {"mesh_changed": [], "new_objects": [], "support": None, "removed": [], "shift_dx": 0.0,
             "prompt": task.prompt}
+    noun = _language_name(task.target_category)
     distractors = [n for n, _ in p0["objects"] if n not in (target, "basket_1")]
     info["distractors_before"] = list(distractors)
     ws = workspace_rect(p0)
@@ -82,8 +84,9 @@ def cell_bddl(official: str, task: T.Task, ops: Sequence[Op],
                 raise ValueError("{} is already in the scene".format(cat))
             new = cat + "_1"
             text = B.retype(B.rename(text, target, new), new, cat)
-            text = B.set_language(text, "Pick the {} and place it in the basket".format(_language_name(cat)))
-            info["prompt"] = "pick up the {} and place it in the basket".format(_language_name(cat))
+            noun = _language_name(cat)
+            text = B.set_language(text, "Pick the {} and place it in the basket".format(noun))
+            info["prompt"] = "pick up the {} and place it in the basket".format(noun)
             source_of[new] = source_of.pop(target)
             info["mesh_changed"].append(new)
             target = new
@@ -96,11 +99,13 @@ def cell_bddl(official: str, task: T.Task, ops: Sequence[Op],
         elif op.kind == "copies":
             cat = dict(B.parse(text)["objects"])[target]
             base = target[: target.rindex("_")]
-            for k in range(2, op.arg + 1):
-                name = "{}_{}".format(base, k)
+            copies = ["{}_{}".format(base, k) for k in range(2, op.arg + 1)]
+            for k, name in enumerate(copies, 2):
                 text = B.add_object(text, name, cat, "copy_{}".format(k), ws)
                 source_of[name] = None
                 info["new_objects"].append(name)
+            info["prompt"] = "put {} {}s in the basket".format(HOW_MANY[op.arg], noun)
+            text = B.set_language(B.require_all(text, [target] + copies), info["prompt"])
         elif op.kind == "support":
             name = op.arg + "_1"
             text = B.add_object(text, name, op.arg, "support_region", ws)
@@ -112,7 +117,6 @@ def cell_bddl(official: str, task: T.Task, ops: Sequence[Op],
         else:
             raise ValueError("unknown op {}".format(op))
     p = B.parse(text)
-    copies = [n for n in info["new_objects"] if dict(p["objects"]).get(n) == dict(p["objects"])[target]]
-    info.update(target=target, success_objects=[target] + copies, source_of=source_of, language=p["language"],
+    info.update(target=target, success_objects=p["goal_objects"], source_of=source_of, language=p["language"],
                 distractors_after=distractors)
     return text, info

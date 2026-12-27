@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "41ca82e8c9167fe000d840538ae817792e2fe79fe5728dd56e3f817a7ccc980c",
+ "bddl_sha256": "c273e609140d25a25fb6d1ee3ff6f326cb7280f6a96e32a29e56a1cfa22b52bb",
  "cell": "N-same-3",
  "init_sha256": "699af0c3ba52c1a3706172f6a12e58d69da05778756e950fdcc8f708441b5b9e",
  "init_states": [
@@ -1411,7 +1411,7 @@
    "usable": true
   }
  ],
- "language": "Pick the orange juice and place it in the basket",
+ "language": "put all three orange juices in the basket",
  "new_objects": [
   "orange_juice_2",
   "orange_juice_3"
@@ -1423,7 +1423,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the orange juice and place it in the basket",
+ "prompt": "put all three orange juices in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1431,7 +1431,7 @@
   "orange_juice_2",
   "orange_juice_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "orange_juice_1",
  "task": 9,
  "task_stem": "pick_up_the_orange_juice_and_place_it_in_the_basket",

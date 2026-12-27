@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "002a8746398ac4cbf16fd611c1bcad6039e2f7ba66d5827b8b154abbe4ac8d06",
+ "bddl_sha256": "a3ede21923258b99e443eb171ca49db44f5c7ff898716e396427203103c37756",
  "cell": "N-same-2",
  "init_sha256": "39e1f3b23316240024573916ec55e2a7dedd28c02734a2d4368c4434b1183f1c",
  "init_states": [
@@ -1407,7 +1407,7 @@
    "usable": true
   }
  ],
- "language": "Pick the milk and place it in the basket",
+ "language": "put both milks in the basket",
  "new_objects": [
   "milk_2"
  ],
@@ -1418,14 +1418,14 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the milk and place it in the basket",
+ "prompt": "put both milks in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
   "milk_1",
   "milk_2"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "milk_1",
  "task": 7,
  "task_stem": "pick_up_the_milk_and_place_it_in_the_basket",

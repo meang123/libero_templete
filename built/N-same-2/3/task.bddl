@@ -1,6 +1,6 @@
 (define (problem LIBERO_Floor_Manipulation)
   (:domain robosuite)
-  (:language Pick the bbq sauce and place it in the basket)
+  (:language put both bbq sauces in the basket)
     (:regions
       (bin_region
           (:target floor)
@@ -79,6 +79,7 @@
 
   (:obj_of_interest
     bbq_sauce_1
+    bbq_sauce_2
     basket_1
   )
 
@@ -94,7 +95,7 @@
   )
 
   (:goal
-    (And (In bbq_sauce_1 basket_1_contain_region))
+    (And (In bbq_sauce_1 basket_1_contain_region) (In bbq_sauce_2 basket_1_contain_region))
   )
 
 )

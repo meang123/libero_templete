@@ -32,6 +32,7 @@ import wire
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMAT = "libero_template_kit/1"
 CAMERA_SIZE = 256
+SIM_HORIZON = 1000  # robosuite refuses to step an env past this
 RESEED_ENV_EACH_EPISODE = True
 CODE_FILES = ("run_cells.py", "episode_loop.py", "wire.py", "template_cells.py", "objects_reg.py", "bddl_ops.py")
 SEED_RULE = ("episode_loop.request_seeds(noise_seed_base, template_cells.seed_task_id(task), init_idx, repeat, "
@@ -233,19 +234,30 @@ def check_run_meta(path: str, meta: dict) -> None:
     os.replace(path + ".tmp", path)
 
 
-def _or_over_copies(problem, copies: List[str], region: str):
-    return lambda: any(problem._eval_predicate(["in", c, region]) for c in copies)
+def load_task(args, cell: str, ti_str: str) -> Tuple[dict, str, str, List[str], int]:
+    """(report, task file text, container, objects that must go in, step limit) of one cell task, checked."""
+    d = os.path.join(args.built, cell, ti_str)
+    with open(os.path.join(d, "report.json"), encoding="utf-8") as f:
+        report = json.load(f)
+    with open(os.path.join(d, "task.bddl"), encoding="utf-8") as f:
+        bddl_text = f.read()
+    parsed = B.parse(bddl_text)
+    targets = report["success_objects"] or [report["target"]]
+    if parsed["goal_objects"] != targets:
+        raise CellMismatch("{} task {}: the task file's goal names {} but the report's success_objects are {}".format(
+            cell, ti_str, parsed["goal_objects"], targets))
+    step_limit = args.max_steps * len(targets)
+    if args.num_steps_wait + step_limit > SIM_HORIZON:
+        raise SystemExit("{} 칸은 대기 {} + 최대 길이 {}스텝이 시뮬레이터의 한도 {}스텝을 넘는다. --max-steps를 줄이거나 "
+                         "이 칸을 빼고 돌린다. 에피소드를 돌리지 않았다.".format(cell, args.num_steps_wait, step_limit, SIM_HORIZON))
+    return report, bddl_text, B.container_instance(parsed), targets, step_limit
 
 
 def run_task(args, client: AdapterClient, info: dict, cell: str, ti_str: str, files: dict,
              done: Dict[Episode, dict], index: str) -> int:
     ti = int(ti_str)
     d = os.path.join(args.built, cell, ti_str)
-    with open(os.path.join(d, "report.json"), encoding="utf-8") as f:
-        report = json.load(f)
-    with open(os.path.join(d, "task.bddl"), encoding="utf-8") as f:
-        bddl_text = f.read()
-    container = B.container_instance(B.parse(bddl_text))
+    report, bddl_text, container, targets, step_limit = load_task(args, cell, ti_str)
     init_states = np.load(os.path.join(d, "init.npy"), allow_pickle=False)
     usable = {r["idx"] for r in report["init_states"] if r["usable"]}
     ids = sorted(set(args.init_state_ids)) if args.init_state_ids is not None else list(range(len(init_states)))
@@ -258,8 +270,6 @@ def run_task(args, client: AdapterClient, info: dict, cell: str, ti_str: str, fi
     problem = env.env
     prompt = report["prompt"]
     region = problem.parsed_problem["goal_state"][0][2]
-    if report["success_rule"] == "or_over_copies":
-        problem._check_success = _or_over_copies(problem, report["success_objects"], region)
     objects = list(problem.objects_dict.keys())
     if region != container + B.CONTAIN_SUFFIX:
         raise ValueError("{} task {}: goal region {} is not {}'s".format(cell, ti, region, container))
@@ -268,10 +278,10 @@ def run_task(args, client: AdapterClient, info: dict, cell: str, ti_str: str, fi
             logging.warning("stop_after_unix reached before %s task %d init %d", cell, ti, init_idx)
             env.close()
             return STOPPED_EARLY
-        seeds = L.request_seeds(args.noise_seed_base, T.seed_task_id(ti), init_idx, rep, args.max_steps)
+        seeds = L.request_seeds(args.noise_seed_base, T.seed_task_id(ti), init_idx, rep, step_limit)
         start = time.monotonic()
         result = L.run_episode(env, problem, client, objects, init_states[init_idx], prompt, seeds,
-                               max_steps=args.max_steps, num_steps_wait=args.num_steps_wait, env_seed=args.seed,
+                               max_steps=step_limit, num_steps_wait=args.num_steps_wait, env_seed=args.seed,
                                uses_seed=info["uses_seed"], reseed_env_each_episode=RESEED_ENV_EACH_EPISODE)
         end = L.object_poses(problem, objects)
         rec = {
@@ -281,7 +291,8 @@ def run_task(args, client: AdapterClient, info: dict, cell: str, ti_str: str, fi
             "success_rule": report["success_rule"], "termination": result["termination"],
             "steps": result["steps"], "chunks": result["chunks"], "actions_per_request": result["actions_per_request"],
             "prompt": prompt, "bddl_language": str(env.language_instruction),
-            "target": report["target"], "success_objects": report["success_objects"] or [report["target"]],
+            "step_limit": step_limit, "target": report["target"], "success_objects": targets,
+            "first_in_basket": result["first_in"],
             "objects_start": result["objects_start"], "objects_end": end,
             "moved": L.classify(result["objects_start"], end),
             "container": container,
@@ -309,6 +320,10 @@ def run(args, argv: List[str]) -> int:
         return run_locked(args, argv, out_dir)
 
 
+def _selected(args, ti: int) -> bool:
+    return (args.tasks is None or ti in args.tasks) and (args.shard is None or ti % args.shard[1] == args.shard[0])
+
+
 def run_locked(args, argv: List[str], out_dir: str) -> int:
     index = os.path.join(out_dir, "episodes.jsonl")
     client = AdapterClient(args.host, args.port, args.timeout_s)
@@ -316,19 +331,16 @@ def run_locked(args, argv: List[str], out_dir: str) -> int:
     metas = {c.name: load_cell(args.built, c.name) for c in args.cells}
     done = done_episodes(index)
     check_recorded(done, dict(metas), args.built)
+    todo = [(c.name, t) for c in args.cells for t in sorted(metas[c.name]["tasks"], key=int) if _selected(args, int(t))]
+    for cell, ti_str in todo:
+        load_task(args, cell, ti_str)
     meta = make_run_meta(args, argv, info)
     check_run_meta(os.path.join(out_dir, "run_meta.json"), meta)
     end_with_newline(index)
-    for cell in args.cells:
-        for ti_str in sorted(metas[cell.name]["tasks"], key=int):
-            ti = int(ti_str)
-            if args.tasks is not None and ti not in args.tasks:
-                continue
-            if args.shard is not None and ti % args.shard[1] != args.shard[0]:
-                continue
-            code = run_task(args, client, info, cell.name, ti_str, metas[cell.name]["tasks"][ti_str], done, index)
-            if code != DONE:
-                return code
+    for cell, ti_str in todo:
+        code = run_task(args, client, info, cell, ti_str, metas[cell]["tasks"][ti_str], done, index)
+        if code != DONE:
+            return code
     return DONE
 
 
@@ -368,7 +380,7 @@ def parse_args(argv: List[str]):
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--include-unusable", action="store_true", help="also run start states marked unusable")
     p.add_argument("--shard", type=_shard, default=None, help="i/K: tasks with task %% K == i, into <out-dir>/p<i>")
-    p.add_argument("--max-steps", type=int, default=280)
+    p.add_argument("--max-steps", type=int, default=280, help="policy steps for each object that must go in the basket")
     p.add_argument("--num-steps-wait", type=int, default=10)
     p.add_argument("--seed", type=int, default=7, help="env seed")
     p.add_argument("--noise-seed-base", type=int, default=0)

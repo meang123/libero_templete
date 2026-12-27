@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "ea8d8bc1311559a6603320cf9ce31d6638db2115a4bf467ade133f3ec86ac0b5",
+ "bddl_sha256": "5baee162a54a4db116c40a5cefcac327973b69326229383527e2d9a59fe0a3d8",
  "cell": "N-same-2",
  "init_sha256": "9a83fd859e3171f37483626950bd28da465dcea09ce8fdac1ed9a850c2389ecf",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the chocolate pudding and place it in the basket",
+ "language": "put both chocolate puddings in the basket",
  "new_objects": [
   "chocolate_pudding_2"
  ],
@@ -1416,14 +1416,14 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the chocolate pudding and place it in the basket",
+ "prompt": "put both chocolate puddings in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
   "chocolate_pudding_1",
   "chocolate_pudding_2"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "chocolate_pudding_1",
  "task": 8,
  "task_stem": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",

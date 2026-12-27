@@ -57,7 +57,7 @@ class FakeEnv:
 
     `events` maps the index of an env.step call (counted from set_init_state) to ("put", object) = the object is now
     in the basket, ("move", object, dx) = the object moves dx along x, or ("raise", message) = the simulator raises.
-    done is `env.env._check_success()` after each step, as in LIBERO, so the runner's or-over-copies override applies.
+    done is `env.env._check_success()` after each step, as in LIBERO: every goal atom must hold.
     """
 
     def __init__(self, objects, goal_state, events=None, language="pick the alphabet soup and place it in the basket"):

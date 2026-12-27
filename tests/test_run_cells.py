@@ -14,7 +14,7 @@ from conftest import KIT, FakeEnv, start_server
 RECORD_KEYS = {"cell", "task", "init_idx", "repeat", "usable", "seed_task_id", "noise_seed_base", "success",
                "success_rule", "termination", "steps", "chunks", "actions_per_request", "prompt", "bddl_language",
                "target", "success_objects", "objects_start", "objects_end", "moved", "container", "in_basket",
-               "cell_sha256", "wall_s"}
+               "first_in_basket", "step_limit", "cell_sha256", "wall_s"}
 FAST = ["--max-steps", "4", "--num-steps-wait", "2"]
 
 
@@ -25,9 +25,9 @@ def kit(monkeypatch, tmp_path):
 
     def make_env(bddl_path, bddl_text):
         objects = [name for name, _ in B.parse(bddl_text)["objects"]]
-        target, region = re.search(r"\(In ([^\s)]+) ([^\s)]+)\)", bddl_text).groups()
+        goal = [["in", o, region] for o, region in re.findall(r"\(In ([^\s)]+) ([^\s)]+)\)", bddl_text)]
         cell = os.path.basename(os.path.dirname(os.path.dirname(bddl_path)))
-        env = FakeEnv(objects, [["in", target, region]], state["events"].get(cell))
+        env = FakeEnv(objects, goal, state["events"].get(cell))
         state["envs"].append(env)
         return env
 
@@ -166,16 +166,53 @@ def test_unusable_start_states_are_skipped_unless_asked(kit):
     assert [(r["init_idx"], r["usable"]) for r in _lines(kit["out"] / "episodes.jsonl")] == [(37, True), (38, False)]
 
 
-def test_any_copy_in_the_basket_counts_in_or_over_copies_cells(kit):
+def test_one_copy_in_the_basket_is_not_a_success(kit):
     kit["events"] = {"N-same-2": {3: ("put", "alphabet_soup_2")}, "E1-0": {3: ("put", "salad_dressing_1")}}
     assert kit["run"]("fake_single.py", "--cells", "N-same-2,E1-0", "--tasks", "0", "--init-state-ids", "0",
                       *FAST) == 0
     same, base = _lines(kit["out"] / "episodes.jsonl")
-    assert same["success_rule"] == "or_over_copies" and same["success"] is True
-    assert same["termination"] == "success" and same["steps"] == 2 and same["in_basket"] == ["alphabet_soup_2"]
-    assert same["success_objects"] == ["alphabet_soup_1", "alphabet_soup_2"]
-    assert base["success_rule"] == "official" and base["success"] is False and base["success_objects"] == [
-        "alphabet_soup_1"]
+    assert same["success"] is False and same["termination"] == "max_steps"
+    assert same["success_objects"] == ["alphabet_soup_1", "alphabet_soup_2"] and same["in_basket"] == ["alphabet_soup_2"]
+    assert same["first_in_basket"] == {"alphabet_soup_1": None, "alphabet_soup_2": 2}
+    assert same["step_limit"] == same["steps"] == 8  # --max-steps 4 for each of the two copies
+    assert same["prompt"] == "put both alphabet soups in the basket"
+    assert base["success"] is False and base["success_objects"] == ["alphabet_soup_1"]
+    assert base["step_limit"] == base["steps"] == 4 and base["first_in_basket"] == {"alphabet_soup_1": None}
+
+
+def test_the_episode_ends_when_the_last_copy_is_in(kit):
+    kit["events"] = {"N-same-3": {3: ("put", "alphabet_soup_3"), 5: ("put", "alphabet_soup_1"),
+                                  9: ("put", "alphabet_soup_2")}}
+    assert kit["run"]("fake_single.py", "--cells", "N-same-3", "--tasks", "0", "--init-state-ids", "0", *FAST) == 0
+    r, = _lines(kit["out"] / "episodes.jsonl")
+    assert r["success"] is True and r["termination"] == "success" and r["steps"] == 8 and r["step_limit"] == 12
+    assert r["first_in_basket"] == {"alphabet_soup_1": 4, "alphabet_soup_2": 8, "alphabet_soup_3": 2}
+    assert r["prompt"] == "put all three alphabet soups in the basket"
+
+
+def test_a_cell_whose_goal_names_fewer_objects_than_the_report_is_refused(kit, tmp_path, capsys):
+    """Cells built under the old rule (one copy is enough) have one object in the goal and two in success_objects."""
+    built = tmp_path / "built"
+    shutil.copytree(str(KIT / "built" / "N-same-2"), str(built / "N-same-2"))
+    d, cell_json = built / "N-same-2" / "0", built / "N-same-2" / "cell.json"
+    text = (d / "task.bddl").read_text()
+    (d / "task.bddl").write_text(text.replace(" (In alphabet_soup_2 basket_1_contain_region)", ""))
+    assert (d / "task.bddl").read_text() != text
+    meta = json.loads(cell_json.read_text())
+    meta["tasks"]["0"]["bddl_sha256"] = R.sha256_file(str(d / "task.bddl"))
+    cell_json.write_text(json.dumps(meta))
+    shutil.copytree(str(KIT / "built" / "E1-0"), str(built / "E1-0"))
+    assert kit["run"]("fake_single.py", "--cells", "E1-0,N-same-2", "--tasks", "0", "--built", str(built), *FAST) == 4
+    assert "alphabet_soup_2" in capsys.readouterr().err
+    assert kit["envs"] == [] and _lines(kit["out"] / "episodes.jsonl") == []  # E1-0 is not started either
+
+
+def test_a_step_limit_past_the_simulators_horizon_is_refused_before_any_episode(kit):
+    """robosuite ends an env after 1000 steps; 10 + 3 x 331 would turn every long N-same-3 episode into an env error."""
+    argv = ["--cells", "E1-0,N-same-3", "--tasks", "0", "--init-state-ids", "0", "--max-steps", "331"]
+    with pytest.raises(SystemExit, match="1000"):
+        kit["run"]("fake_single.py", *argv)
+    assert kit["envs"] == [] and _lines(kit["out"] / "episodes.jsonl") == []
 
 
 def test_cells_option_takes_single_or_names_only(kit):

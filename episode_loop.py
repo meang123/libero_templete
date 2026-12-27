@@ -5,7 +5,8 @@ env, reset, set the start state, 10 waiting steps with the dummy action, then at
 success; a simulator exception ends the episode as a failure with termination "env_exception: <message>".
 Moved to the adapter (research R1): the observation preprocessing, the request and response format, and how many
 actions run per request: every action the adapter returns runs before the next request, unless the episode ends first.
-Dropped (design review): 003's per-step reads of the goal predicates and goal object poses, which the record never used.
+Dropped (design review): 003's per-step reads of the goal object poses, which the record never used. Kept per goal
+object: the first policy step at which it was in the basket, so that a partly done episode can be told from an empty one.
 """
 
 import collections
@@ -67,6 +68,8 @@ def run_episode(env, problem, client, objects: List[str], init_state, instructio
     plan = collections.deque()
     obs = env.set_init_state(init_state)
     start = None
+    goal = problem.parsed_problem["goal_state"]
+    first_in = {atom[1]: None for atom in goal}
     sizes = []
     steps = 0
     t = 0
@@ -98,9 +101,13 @@ def run_episode(env, problem, client, objects: List[str], init_state, instructio
             termination, done = _env_exception(e), False
             break
         steps += 1
+        for atom in goal:
+            if first_in[atom[1]] is None and problem._eval_predicate(atom):
+                first_in[atom[1]] = steps
         if done:
             termination = "success"
             break
         t += 1
     return {"success": bool(done), "termination": termination, "steps": steps, "chunks": len(sizes),
-            "actions_per_request": [min(sizes), max(sizes)] if sizes else None, "objects_start": start}
+            "actions_per_request": [min(sizes), max(sizes)] if sizes else None, "objects_start": start,
+            "first_in": first_in}

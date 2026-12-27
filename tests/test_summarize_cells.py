@@ -74,6 +74,57 @@ def test_failure_classes():
     assert S.fail_class(_ep("c", 0, 0, False)) == "no_grasp"
     copy = _ep("c", 0, 0, False, moved=["soup_2"], success_objects=["soup_1", "soup_2"])
     assert S.fail_class(copy) == "dropped"  # a copy of the target is the target
+    assert S.fail_class(dict(copy, in_basket=["soup_2"])) == "partial"
+    assert S.fail_class(dict(copy, in_basket=["ketchup_1", "soup_2"])) == "other_object"
+
+
+def test_partly_filled_basket_is_a_failure_that_is_counted_apart(tmp_path):
+    built = str(tmp_path / "built")
+    _cell_json(built, "N-same-2", {0: (4, [0, 1, 2, 3])})
+    two = dict(success_objects=["soup_1", "soup_2"])
+    eps = [dict(_ep("N-same-2", 0, 0, True, in_basket=["soup_1", "soup_2"], **two), first_in_basket={"soup_1": 90, "soup_2": 300}),
+           dict(_ep("N-same-2", 0, 1, False, moved=["soup_1"], in_basket=["soup_1"], **two), first_in_basket={"soup_1": 90, "soup_2": None}),
+           dict(_ep("N-same-2", 0, 2, False, moved=["soup_1"], **two), first_in_basket={"soup_1": 80, "soup_2": None}),  # fell out again
+           dict(_ep("N-same-2", 0, 3, False, **two), first_in_basket={"soup_1": None, "soup_2": None})]
+    r, = S.summarize(_records([_run(str(tmp_path), "r", eps)]), built)
+    assert (r["trials"], r["success"], r["one_or_more_in"]) == (4, 1, 3)
+    assert (r["fail_partial"], r["fail_dropped"], r["fail_no_grasp"], r["fail_other_object"]) == (1, 1, 1, 0)
+
+
+def test_records_made_before_first_in_basket_was_kept_still_sum(tmp_path):
+    built = str(tmp_path / "built")
+    _cell_json(built, "E1-0", {0: (2, [0, 1])})
+    r, = S.summarize(_records([_run(str(tmp_path), "r", [_ep("E1-0", 0, 0, True), _ep("E1-0", 0, 1, False)])]), built)
+    assert (r["success"], r["one_or_more_in"], r["fail_partial"]) == (1, 1, 0)
+
+
+def test_same_init_retention_uses_only_the_start_states_the_cell_has(tmp_path):
+    """The baseline fails on task 0 and wins on task 1; a cell with task 1 only must not look better than its baseline."""
+    built = str(tmp_path / "built")
+    _cell_json(built, "E1-0", {0: (2, [0, 1]), 1: (2, [0, 1])})
+    _cell_json(built, "A-design", {1: (2, [0, 1])})
+    base = [_ep("E1-0", 0, i, False) for i in (0, 1)] + [_ep("E1-0", 1, i, True) for i in (0, 1)]
+    cell = [_ep("A-design", 1, i, True) for i in (0, 1)]
+    rows = {r["cell"]: r for r in S.summarize(_records([_run(str(tmp_path), "r", base + cell)]), built)}
+    assert rows["A-design"]["retention"] == pytest.approx(2.0)
+    assert rows["A-design"]["retention_same_init"] == pytest.approx(1.0) and rows["E1-0"]["retention_same_init"] == 1.0
+
+
+def test_same_init_retention_is_empty_when_the_baseline_lacks_the_start_states(tmp_path):
+    built = str(tmp_path / "built")
+    _cell_json(built, "E1-0", {0: (2, [0, 1])})
+    _cell_json(built, "P-xy-1", {0: (2, [0, 1])})
+    eps = [_ep("E1-0", 0, 0, True), _ep("P-xy-1", 0, 0, True), _ep("P-xy-1", 0, 1, True)]
+    rows = {r["cell"]: r for r in S.summarize(_records([_run(str(tmp_path), "r", eps)]), built)}
+    assert rows["P-xy-1"]["retention"] == pytest.approx(1.0) and rows["P-xy-1"]["retention_same_init"] is None
+
+
+def test_records_of_the_old_any_copy_rule_are_refused_even_with_their_own_cell_files(tmp_path):
+    built = str(tmp_path / "built")
+    _cell_json(built, "N-same-2", {0: (1, [0])})
+    old = dict(_ep("N-same-2", 0, 0, True), success_rule="or_over_copies")
+    with pytest.raises(ValueError, match="or_over_copies"):
+        S.summarize(_records([_run(str(tmp_path), "r", [old])]), built)
 
 
 def test_wilson_matches_the_spreadsheet_formula():

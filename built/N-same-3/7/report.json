@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "61bc2a78c2614f3b31d97a0d35cd0365f3ec2aadd22978a29f8280e3d7ff80a8",
+ "bddl_sha256": "e203050071deeb3efba6b5fc95df2457ac0f2be99d96af997035a5b36ce78b66",
  "cell": "N-same-3",
  "init_sha256": "355af99af5f7fe41f5ea1efb41b584937453c85d11187dbbf67a1c73861b9e97",
  "init_states": [
@@ -1409,7 +1409,7 @@
    "usable": true
   }
  ],
- "language": "Pick the milk and place it in the basket",
+ "language": "put all three milks in the basket",
  "new_objects": [
   "milk_2",
   "milk_3"
@@ -1421,7 +1421,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the milk and place it in the basket",
+ "prompt": "put all three milks in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1429,7 +1429,7 @@
   "milk_2",
   "milk_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "milk_1",
  "task": 7,
  "task_stem": "pick_up_the_milk_and_place_it_in_the_basket",

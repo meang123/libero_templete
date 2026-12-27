@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "a969f3ad6f5a1c4739bb889d56d1ca107f8f2723890dbc2a714286f20189f06c",
+ "bddl_sha256": "5613b651df2f067347fe8b69031ed144a7f258b1f533431b03219cc65a28c11a",
  "cell": "N-same-3",
  "init_sha256": "bed50b30fc1e5923b09806e0f2864ee64a30a5e55cf4c7f7e1897d1abab2a3a3",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the bbq sauce and place it in the basket",
+ "language": "put all three bbq sauces in the basket",
  "new_objects": [
   "bbq_sauce_2",
   "bbq_sauce_3"
@@ -1417,7 +1417,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the bbq sauce and place it in the basket",
+ "prompt": "put all three bbq sauces in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1425,7 +1425,7 @@
   "bbq_sauce_2",
   "bbq_sauce_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "bbq_sauce_1",
  "task": 3,
  "task_stem": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",

@@ -1,6 +1,6 @@
 (define (problem LIBERO_Floor_Manipulation)
   (:domain robosuite)
-  (:language Pick the milk and place it in the basket)
+  (:language put both milks in the basket)
     (:regions
       (bin_region
           (:target floor)
@@ -79,6 +79,7 @@
 
   (:obj_of_interest
     milk_1
+    milk_2
     basket_1
   )
 
@@ -94,7 +95,7 @@
   )
 
   (:goal
-    (And (In milk_1 basket_1_contain_region))
+    (And (In milk_1 basket_1_contain_region) (In milk_2 basket_1_contain_region))
   )
 
 )

@@ -160,7 +160,7 @@ def build_task(cell: T.Cell, ops: List[T.Op], task: T.Task, out_dir: str, oracle
         for i, st_off in enumerate(init_in):
             st, rep = scene.build(st_off, i)
             records.append(_record(S, scene.env, i, st, scene.objects, info["target"], info["support"], rep["reasons"],
-                                   use_oracle, oracle, container, success_objects=info["success_objects"]))
+                                   use_oracle, oracle, container))
             states.append(st)
         scene.close()
     init = np.stack(states)
@@ -172,7 +172,7 @@ def build_task(cell: T.Cell, ops: List[T.Op], task: T.Task, out_dir: str, oracle
         "prompt": info["prompt"] if info else task.prompt,
         "target": info["target"] if info else cell_text.B.target_instance(cell_text.B.parse(text)),
         "success_objects": info["success_objects"] if info else None,
-        "success_rule": "or_over_copies" if info and len(info["success_objects"]) > 1 else "official",
+        "success_rule": "official",
         "removed": info["removed"] if info else [], "new_objects": info["new_objects"] if info else [],
         "bddl_sha256": sha256_bytes(text.encode()), "init_sha256": sha256_bytes(init_bytes),
         "asset_sha256": {os.path.relpath(p, HERE): sha256_file(p) for p in objects_reg.asset_files(
@@ -188,7 +188,7 @@ def build_task(cell: T.Cell, ops: List[T.Op], task: T.Task, out_dir: str, oracle
             "usable": [r["idx"] for r in records if r["usable"]]}
 
 
-def _record(S, env, idx, state, objects, target, support, reasons, use_oracle, oracle, container, success_objects=None,
+def _record(S, env, idx, state, objects, target, support, reasons, use_oracle, oracle, container,
             usable_always=False) -> dict:
     S.apply(env, state)
     pos, quat = S.body_pose(env, target)
@@ -196,19 +196,13 @@ def _record(S, env, idx, state, objects, target, support, reasons, use_oracle, o
     reasons = list(reasons) + S.settle_reasons(settle)
     orc = {"tried": False, "success": None, "yaw_used": None}
     if use_oracle and not reasons:
-        orc = oracle.check(env, state, target, basket=container, success=_or_success(env, success_objects))
+        inside = ["in", target, container + cell_text.B.CONTAIN_SUFFIX]  # one pick: the scripted arm carries the target only
+        orc = oracle.check(env, state, target, basket=container, success=lambda: env.env._eval_predicate(inside))
         if not orc["success"]:
             reasons.append("oracle_failed")
     return {"idx": idx, "usable": True if usable_always else not reasons, "reasons": reasons,
             "target_xyz": [round(float(v), 5) for v in pos], "target_quat": [round(float(v), 6) for v in quat],
             "settle": settle, "oracle": orc}
-
-
-def _or_success(env, success_objects):
-    if not success_objects or len(success_objects) < 2:
-        return env.env._check_success
-    region = env.env.parsed_problem["goal_state"][0][2]
-    return lambda: any(env.env._eval_predicate(["in", o, region]) for o in success_objects)
 
 
 # ---------------------------------------------------------------- cells

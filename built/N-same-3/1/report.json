@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "b180b086d62ed939070582c3e94151a6a8549668e2b242969c5217b2887752da",
+ "bddl_sha256": "c591fa68ceeab890fc26a543fde217895038af6374f38d6387048330d650db4a",
  "cell": "N-same-3",
  "init_sha256": "bc45aa06daf7c2f2aea44f652f3e7e77b8051f27f0d8ebc07e73c7310b985815",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the cream cheese and place it in the basket",
+ "language": "put all three cream cheeses in the basket",
  "new_objects": [
   "cream_cheese_2",
   "cream_cheese_3"
@@ -1417,7 +1417,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the cream cheese and place it in the basket",
+ "prompt": "put all three cream cheeses in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1425,7 +1425,7 @@
   "cream_cheese_2",
   "cream_cheese_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "cream_cheese_1",
  "task": 1,
  "task_stem": "pick_up_the_cream_cheese_and_place_it_in_the_basket",

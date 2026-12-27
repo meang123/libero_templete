@@ -1,6 +1,6 @@
 (define (problem LIBERO_Floor_Manipulation)
   (:domain robosuite)
-  (:language Pick the ketchup and place it in the basket)
+  (:language put all three ketchups in the basket)
     (:regions
       (bin_region
           (:target floor)
@@ -86,6 +86,8 @@
 
   (:obj_of_interest
     ketchup_1
+    ketchup_2
+    ketchup_3
     basket_1
   )
 
@@ -102,7 +104,7 @@
   )
 
   (:goal
-    (And (In ketchup_1 basket_1_contain_region))
+    (And (In ketchup_1 basket_1_contain_region) (In ketchup_2 basket_1_contain_region) (In ketchup_3 basket_1_contain_region))
   )
 
 )

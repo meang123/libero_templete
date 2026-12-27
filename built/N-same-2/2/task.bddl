@@ -1,6 +1,6 @@
 (define (problem LIBERO_Floor_Manipulation)
   (:domain robosuite)
-  (:language Pick the salad dressing and place it in the basket)
+  (:language put both salad dressings in the basket)
     (:regions
       (bin_region
           (:target floor)
@@ -79,6 +79,7 @@
 
   (:obj_of_interest
     salad_dressing_1
+    salad_dressing_2
     basket_1
   )
 
@@ -94,7 +95,7 @@
   )
 
   (:goal
-    (And (In salad_dressing_1 basket_1_contain_region))
+    (And (In salad_dressing_1 basket_1_contain_region) (In salad_dressing_2 basket_1_contain_region))
   )
 
 )

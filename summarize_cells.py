@@ -12,11 +12,14 @@ columns and computations, with the model and machine columns in front and three 
 * Not trials: start states the build marked unusable (counted per cell from cell.json, also if they were run with
   --include-unusable) and episodes the simulator ended with an exception.
 * Failure classes: another object in the container, or only other objects moved -> other_object; the target (or a
-  copy) moved but is not in the container -> dropped; nothing but the container moved -> no_grasp. fail_timeout
-  counts failures that ran to max_steps, across the three classes.
+  copy) moved but is not in the container -> dropped; nothing but the container moved -> no_grasp; some but not all of
+  several targets in the container -> partial. fail_timeout counts failures that ran to max_steps, across the classes.
+* one_or_more_in: trials in which at least one target was in the container at some step (equal to success when the cell
+  has one target).
 * planned / complete: usable episodes the cell has (times repeats) and whether all of them are in these runs.
 * retention: the cell's rate over the baseline cell's (E1-0) rate, as the spreadsheet's '유지율(E1-0 대비)' column. Left
-  empty when it cannot be computed; retention_note says why.
+  empty when it cannot be computed; retention_note says why. retention_same_init: the same, but the baseline rate is
+  taken over the cell's own (task, start state, repeat). Left empty when one of the cell's trials has no baseline trial.
 """
 
 import argparse
@@ -39,7 +42,7 @@ IDENT_COLUMNS = ("model", "checkpoint", "renderer", "gpu")
 COLUMNS = IDENT_COLUMNS + (
     "cell", "n_tasks", "trials", "excluded_unusable", "excluded_env_error", "success", "rate", "wilson_lo",
     "wilson_hi", "fail_other_object", "fail_no_grasp", "fail_dropped", "fail_timeout",
-    "planned", "complete", "retention", "retention_note")
+    "planned", "complete", "retention", "retention_note", "retention_same_init", "fail_partial", "one_or_more_in")
 BY_TASK_COLUMNS = IDENT_COLUMNS + ("cell", "task", "usable_init", "trials", "success", "rate", "wilson_lo",
                                    "wilson_hi")
 SHARD_DIR = re.compile(r"p(\d+)$")
@@ -138,12 +141,25 @@ def fail_class(rec: dict) -> str:
     container = rec["container"]
     if any(o not in targets for o in rec["in_basket"]):
         return "other_object"
+    if rec["in_basket"]:
+        return "partial"
     moved = set(rec["moved"]) - {container}
     if moved & targets:
         return "dropped"
     if moved:
         return "other_object"
     return "no_grasp"
+
+
+def _any_in(rec: dict) -> bool:
+    return rec["success"] or any(step is not None for step in rec.get("first_in_basket", {}).values())
+
+
+def _same_init_retention(trials: List[dict], baseline: Dict[Tuple[int, int, int], bool]) -> Optional[float]:
+    pairs = [(r["success"], baseline[k]) for r in trials for k in [(r["task"], r["init_idx"], r["repeat"])]
+             if k in baseline]
+    wins = sum(b for _, b in pairs)
+    return sum(c for c, _ in pairs) / wins if wins and len(pairs) == len(trials) else None
 
 
 def _load_cell(built: str, cell: str) -> dict:
@@ -168,6 +184,9 @@ def _checked_cells(records: List[dict], built: str) -> List[Tuple[str, dict, Lis
     for cell in sorted(by_cell, key=_cell_order):
         meta = _load_cell(built, cell)
         for r in by_cell[cell]:
+            if r.get("success_rule", "official") != "official":
+                raise ValueError("{} task {} init {}: scored by the old rule {!r}, where one copy was enough".format(
+                    cell, r["task"], r["init_idx"], r["success_rule"]))
             files = meta["tasks"].get(str(r["task"]))
             if files is None or any(r["cell_sha256"][k] != files[k] for k in ("bddl_sha256", "init_sha256")):
                 raise ValueError("{} task {} init {}: episode was run from other cell files than {}".format(
@@ -205,6 +224,8 @@ def _add_retention(rows: List[dict]) -> None:
 def summarize(records: List[dict], built: str, ident: Optional[Dict[str, Optional[str]]] = None) -> List[dict]:
     ident = ident or {k: None for k in IDENT_COLUMNS}
     rows = []
+    baseline = {(r["task"], r["init_idx"], r["repeat"]): r["success"]
+                for r in _split([r for r in records if r["cell"] == BASELINE])[0]}
     for cell, meta, eps in _checked_cells(records, built):
         tasks = sorted({r["task"] for r in eps})
         unusable = sum(meta["tasks"][str(t)]["n_init"] - len(meta["tasks"][str(t)]["usable"]) for t in tasks)
@@ -226,6 +247,8 @@ def summarize(records: List[dict], built: str, ident: Optional[Dict[str, Optiona
             "fail_dropped": classes.count("dropped"),
             "fail_timeout": sum(1 for r in fails if r["termination"] == "max_steps"),
             "planned": planned, "complete": len(trials) + len(env_error) >= planned,
+            "retention_same_init": _same_init_retention(trials, baseline),
+            "fail_partial": classes.count("partial"), "one_or_more_in": sum(1 for r in trials if _any_in(r)),
         }))
     _add_retention(rows)
     return rows

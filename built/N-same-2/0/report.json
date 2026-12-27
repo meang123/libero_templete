@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "2731cdf2a1d3a580e2131329c69ea52cd659133e96547e6899881589b9153aeb",
+ "bddl_sha256": "b1a163d0bba190434674fcc4bd8a075d89e69d55097ab15b23b33ded65fcde7f",
  "cell": "N-same-2",
  "init_sha256": "a8b848b814225034a1ff7f9f1922e3b20e65633a67377dcf005abd6431ee3e2e",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the alphabet soup and place it in the basket",
+ "language": "put both alphabet soups in the basket",
  "new_objects": [
   "alphabet_soup_2"
  ],
@@ -1416,14 +1416,14 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the alphabet soup and place it in the basket",
+ "prompt": "put both alphabet soups in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
   "alphabet_soup_1",
   "alphabet_soup_2"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "alphabet_soup_1",
  "task": 0,
  "task_stem": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",

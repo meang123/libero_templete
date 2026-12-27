@@ -1,6 +1,6 @@
 {
  "asset_sha256": {},
- "bddl_sha256": "1209a2939389bf6bb6416f7d4e432b6e3e80bf0356db758a1c766795239e90f3",
+ "bddl_sha256": "ab7bd49f19df80cee3c22ca3db4f025911b524f884a35eeb9e9d9d48f22e2080",
  "cell": "N-same-3",
  "init_sha256": "5a0930a9fa0d42bd093a393eec76b183f0d095a43428dce3105111dbd01970b9",
  "init_states": [
@@ -1405,7 +1405,7 @@
    "usable": true
   }
  ],
- "language": "Pick the butter and place it in the basket",
+ "language": "put all three butters in the basket",
  "new_objects": [
   "butter_2",
   "butter_3"
@@ -1417,7 +1417,7 @@
   }
  ],
  "oracle_used": false,
- "prompt": "pick up the butter and place it in the basket",
+ "prompt": "put all three butters in the basket",
  "registered_categories": [],
  "removed": [],
  "success_objects": [
@@ -1425,7 +1425,7 @@
   "butter_2",
   "butter_3"
  ],
- "success_rule": "or_over_copies",
+ "success_rule": "official",
  "target": "butter_1",
  "task": 6,
  "task_stem": "pick_up_the_butter_and_place_it_in_the_basket",
