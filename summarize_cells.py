@@ -2,7 +2,7 @@
 
 Usage: python summarize_cells.py <run folder>... --out summary.csv [--built ./built]
 Standard library and the kit's template_cells.py only; Python 3.8. Ported from 003's summarize_template.py: the same
-columns and computations, with the model and machine columns in front and three more checks.
+columns and computations, with the model and machine columns in front, retention, and three more checks.
 * A run folder holding p0/, p1/, ... (the runner's --shard output) is read as those shard folders.
 * Folders whose run_meta.json differ in `settings`, `adapter_info`, `machine.renderer` or `machine.gpu` are not mixed
   (exit 1 and the differing values); the same (cell, task, start state, repeat) twice is an error, and so is another
@@ -10,16 +10,16 @@ columns and computations, with the model and machine columns in front and three 
   episodes but no run_meta.json is an error. Unreadable (cut) lines are skipped and reported.
 * Every episode's cell files (BDDL and start-state sha256) must match built/<cell>/cell.json.
 * Not trials: start states the build marked unusable (counted per cell from cell.json, also if they were run with
-  --include-unusable) and episodes the simulator ended with an exception.
+  --include-unusable). An episode the simulator ended with an exception is a failed trial (fail_env_error).
 * Failure classes: another object in the container, or only other objects moved -> other_object; the target (or a
   copy) moved but is not in the container -> dropped; nothing but the container moved -> no_grasp; some but not all of
   several targets in the container -> partial. fail_timeout counts failures that ran to max_steps, across the classes.
 * one_or_more_in: trials in which at least one target was in the container at some step (equal to success when the cell
   has one target).
 * planned / complete: usable episodes the cell has (times repeats) and whether all of them are in these runs.
-* retention: the cell's rate over the baseline cell's (E1-0) rate, as the spreadsheet's '유지율(E1-0 대비)' column. Left
-  empty when it cannot be computed; retention_note says why. retention_same_init: the same, but the baseline rate is
-  taken over the cell's own (task, start state, repeat). Left empty when one of the cell's trials has no baseline trial.
+* baseline_success: the baseline cell's (E1-0) successes on the cell's own (task, start state, repeat). retention:
+  success / baseline_success, so both rates are over the same episodes. Empty when one of those baseline episodes is
+  missing or none succeeded; retention_note says why.
 """
 
 import argparse
@@ -40,9 +40,9 @@ ENV_ERROR_PREFIX = "env_exception"
 BASELINE = "E1-0"
 IDENT_COLUMNS = ("model", "checkpoint", "renderer", "gpu")
 COLUMNS = IDENT_COLUMNS + (
-    "cell", "n_tasks", "trials", "excluded_unusable", "excluded_env_error", "success", "rate", "wilson_lo",
-    "wilson_hi", "fail_other_object", "fail_no_grasp", "fail_dropped", "fail_timeout",
-    "planned", "complete", "retention", "retention_note", "retention_same_init", "fail_partial", "one_or_more_in")
+    "cell", "n_tasks", "trials", "excluded_unusable", "success", "rate", "wilson_lo", "wilson_hi",
+    "fail_other_object", "fail_no_grasp", "fail_dropped", "fail_timeout", "fail_env_error", "baseline_success",
+    "planned", "complete", "retention", "retention_note", "fail_partial", "one_or_more_in")
 BY_TASK_COLUMNS = IDENT_COLUMNS + ("cell", "task", "usable_init", "trials", "success", "rate", "wilson_lo",
                                    "wilson_hi")
 SHARD_DIR = re.compile(r"p(\d+)$")
@@ -137,6 +137,8 @@ def wilson(k: int, n: int, z: float = Z95) -> Tuple[Optional[float], Optional[fl
 
 
 def fail_class(rec: dict) -> str:
+    if rec["termination"].startswith(ENV_ERROR_PREFIX):
+        return "env_error"
     targets = set(rec["success_objects"])
     container = rec["container"]
     if any(o not in targets for o in rec["in_basket"]):
@@ -153,13 +155,6 @@ def fail_class(rec: dict) -> str:
 
 def _any_in(rec: dict) -> bool:
     return rec["success"] or any(step is not None for step in rec.get("first_in_basket", {}).values())
-
-
-def _same_init_retention(trials: List[dict], baseline: Dict[Tuple[int, int, int], bool]) -> Optional[float]:
-    pairs = [(r["success"], baseline[k]) for r in trials for k in [(r["task"], r["init_idx"], r["repeat"])]
-             if k in baseline]
-    wins = sum(b for _, b in pairs)
-    return sum(c for c, _ in pairs) / wins if wins and len(pairs) == len(trials) else None
 
 
 def _load_cell(built: str, cell: str) -> dict:
@@ -195,62 +190,67 @@ def _checked_cells(records: List[dict], built: str) -> List[Tuple[str, dict, Lis
     return out
 
 
-def _split(eps: List[dict]) -> Tuple[List[dict], List[dict]]:
-    """(trials, env_error): unusable start states are neither; simulator exceptions are not trials."""
-    env_error = [r for r in eps if r["usable"] and r["termination"].startswith(ENV_ERROR_PREFIX)]
-    trials = [r for r in eps if r["usable"] and not r["termination"].startswith(ENV_ERROR_PREFIX)]
-    return trials, env_error
+def _trials(eps: List[dict]) -> List[dict]:
+    """Every episode from a usable start state, also those the simulator ended with an exception (D-179)."""
+    return [r for r in eps if r["usable"]]
 
 
-def _add_retention(rows: List[dict]) -> None:
-    base = next((r for r in rows if r["cell"] == BASELINE), None)
-    if base is None:
+def _pair(rec: dict) -> Tuple[int, int, int]:
+    return rec["task"], rec["init_idx"], rec["repeat"]
+
+
+def _baseline_success(trials: List[dict], baseline: Dict[Tuple[int, int, int], bool]) -> Optional[int]:
+    """The baseline cell's successes on these trials' own (task, start state, repeat); None if one was not run."""
+    if any(_pair(r) not in baseline for r in trials):
+        return None
+    return sum(baseline[_pair(r)] for r in trials)
+
+
+def _retention(trials: List[dict], wins: int, baseline: Dict[Tuple[int, int, int], bool]) -> dict:
+    """The baseline_success, retention and retention_note columns of one cell."""
+    base = _baseline_success(trials, baseline)
+    if not baseline:
         why = "{} not in these runs".format(BASELINE)
-    elif base["rate"] is None:
-        why = "{} has no trials".format(BASELINE)
-    elif base["success"] == 0:
-        why = "{} has 0 successes".format(BASELINE)
+    elif not trials:
+        why = "no trials in this cell"
+    elif base is None:
+        why = "{} was run on {} of {} of this cell's episodes".format(
+            BASELINE, sum(1 for r in trials if _pair(r) in baseline), len(trials))
+    elif base == 0:
+        why = "{} has 0 successes on this cell's episodes".format(BASELINE)
     else:
         why = ""
-    for r in rows:
-        if why:
-            r["retention"], r["retention_note"] = None, why
-        elif r["rate"] is None:
-            r["retention"], r["retention_note"] = None, "no trials in this cell"
-        else:
-            r["retention"], r["retention_note"] = r["rate"] / base["rate"], ""
+    return {"baseline_success": base, "retention": None if why else wins / base, "retention_note": why}
 
 
 def summarize(records: List[dict], built: str, ident: Optional[Dict[str, Optional[str]]] = None) -> List[dict]:
     ident = ident or {k: None for k in IDENT_COLUMNS}
     rows = []
-    baseline = {(r["task"], r["init_idx"], r["repeat"]): r["success"]
-                for r in _split([r for r in records if r["cell"] == BASELINE])[0]}
+    baseline = {_pair(r): r["success"] for r in _trials([r for r in records if r["cell"] == BASELINE])}
     for cell, meta, eps in _checked_cells(records, built):
         tasks = sorted({r["task"] for r in eps})
         unusable = sum(meta["tasks"][str(t)]["n_init"] - len(meta["tasks"][str(t)]["usable"]) for t in tasks)
-        trials, env_error = _split(eps)
+        trials = _trials(eps)
         wins = sum(1 for r in trials if r["success"])
         fails = [r for r in trials if not r["success"]]
         classes = [fail_class(r) for r in fails]
         lo, hi = wilson(wins, len(trials))
         repeats = 1 + max(r["repeat"] for r in eps)
         planned = repeats * sum(len(v["usable"]) for v in meta["tasks"].values())
-        if len(trials) + len(env_error) < planned:
-            print("{}: {} of {} usable episodes in these runs (incomplete)".format(
-                cell, len(trials) + len(env_error), planned), file=sys.stderr)
+        if len(trials) < planned:
+            print("{}: {} of {} usable episodes in these runs (incomplete)".format(cell, len(trials), planned),
+                  file=sys.stderr)
         rows.append(dict(ident, **{
             "cell": cell, "n_tasks": len(tasks), "trials": len(trials), "excluded_unusable": unusable,
-            "excluded_env_error": len(env_error), "success": wins,
+            "success": wins,
             "rate": wins / len(trials) if trials else None, "wilson_lo": lo, "wilson_hi": hi,
             "fail_other_object": classes.count("other_object"), "fail_no_grasp": classes.count("no_grasp"),
             "fail_dropped": classes.count("dropped"),
             "fail_timeout": sum(1 for r in fails if r["termination"] == "max_steps"),
-            "planned": planned, "complete": len(trials) + len(env_error) >= planned,
-            "retention_same_init": _same_init_retention(trials, baseline),
+            "fail_env_error": classes.count("env_error"),
+            "planned": planned, "complete": len(trials) >= planned,
             "fail_partial": classes.count("partial"), "one_or_more_in": sum(1 for r in trials if _any_in(r)),
-        }))
-    _add_retention(rows)
+        }, **_retention(trials, wins, baseline)))
     return rows
 
 
@@ -260,7 +260,7 @@ def summarize_by_task(records: List[dict], built: str,
     ident = ident or {k: None for k in IDENT_COLUMNS}
     rows = []
     for cell, meta, eps in _checked_cells(records, built):
-        trials, _ = _split(eps)
+        trials = _trials(eps)
         for task in sorted({r["task"] for r in eps}):
             mine = [r for r in trials if r["task"] == task]
             wins = sum(1 for r in mine if r["success"])
@@ -304,7 +304,7 @@ def main(argv=None) -> int:
     write_csv(rows, a.out)
     write_csv(by_task, by_task_path(a.out), BY_TASK_COLUMNS)
     for r in rows:
-        print("{cell}: {success}/{trials} (unusable {excluded_unusable}, env errors {excluded_env_error})".format(**r)
+        print("{cell}: {success}/{trials} (unusable {excluded_unusable}, env errors {fail_env_error})".format(**r)
               + ("" if r["complete"] else " incomplete {}".format(r["planned"])))
     return 0
 

@@ -98,25 +98,40 @@ def test_records_made_before_first_in_basket_was_kept_still_sum(tmp_path):
     assert (r["success"], r["one_or_more_in"], r["fail_partial"]) == (1, 1, 0)
 
 
-def test_same_init_retention_uses_only_the_start_states_the_cell_has(tmp_path):
+def test_retention_compares_the_cell_with_the_baseline_on_the_cells_own_start_states(tmp_path):
     """The baseline fails on task 0 and wins on task 1; a cell with task 1 only must not look better than its baseline."""
     built = str(tmp_path / "built")
     _cell_json(built, "E1-0", {0: (2, [0, 1]), 1: (2, [0, 1])})
     _cell_json(built, "A-design", {1: (2, [0, 1])})
     base = [_ep("E1-0", 0, i, False) for i in (0, 1)] + [_ep("E1-0", 1, i, True) for i in (0, 1)]
-    cell = [_ep("A-design", 1, i, True) for i in (0, 1)]
+    cell = [_ep("A-design", 1, i, i == 0) for i in (0, 1)]
     rows = {r["cell"]: r for r in S.summarize(_records([_run(str(tmp_path), "r", base + cell)]), built)}
-    assert rows["A-design"]["retention"] == pytest.approx(2.0)
-    assert rows["A-design"]["retention_same_init"] == pytest.approx(1.0) and rows["E1-0"]["retention_same_init"] == 1.0
+    assert (rows["A-design"]["baseline_success"], rows["A-design"]["retention"]) == (2, pytest.approx(0.5))
+    assert (rows["E1-0"]["baseline_success"], rows["E1-0"]["retention"]) == (2, 1.0)
 
 
-def test_same_init_retention_is_empty_when_the_baseline_lacks_the_start_states(tmp_path):
+def test_retention_is_empty_with_a_reason_when_the_baseline_lacks_the_start_states(tmp_path):
     built = str(tmp_path / "built")
     _cell_json(built, "E1-0", {0: (2, [0, 1])})
     _cell_json(built, "P-xy-1", {0: (2, [0, 1])})
     eps = [_ep("E1-0", 0, 0, True), _ep("P-xy-1", 0, 0, True), _ep("P-xy-1", 0, 1, True)]
     rows = {r["cell"]: r for r in S.summarize(_records([_run(str(tmp_path), "r", eps)]), built)}
-    assert rows["P-xy-1"]["retention"] == pytest.approx(1.0) and rows["P-xy-1"]["retention_same_init"] is None
+    assert rows["P-xy-1"]["retention"] is None and rows["P-xy-1"]["baseline_success"] is None
+    assert "E1-0" in rows["P-xy-1"]["retention_note"] and "1 of 2" in rows["P-xy-1"]["retention_note"]
+
+
+def test_a_simulator_exception_is_a_failed_trial(tmp_path):
+    """A model whose actions break the simulator must not gain from it, in its rate or in its baseline (D-179)."""
+    built = str(tmp_path / "built")
+    for c in ("E1-0", "P-xy-1"):
+        _cell_json(built, c, {0: (2, [0, 1])})
+    broken = dict(termination="env_exception: mujoco unstable simulation", moved=["soup_1"])
+    eps = [_ep("E1-0", 0, 0, True), _ep("E1-0", 0, 1, False, **broken),
+           _ep("P-xy-1", 0, 0, True), _ep("P-xy-1", 0, 1, False, **broken)]
+    rows = {r["cell"]: r for r in S.summarize(_records([_run(str(tmp_path), "r", eps)]), built)}
+    r = rows["P-xy-1"]
+    assert (r["trials"], r["success"], r["rate"], r["fail_env_error"], r["fail_dropped"]) == (2, 1, 0.5, 1, 0)
+    assert r["complete"] and r["retention"] == 1.0
 
 
 def test_records_of_the_old_any_copy_rule_are_refused_even_with_their_own_cell_files(tmp_path):
@@ -145,10 +160,10 @@ def test_summary_counts_excludes_and_classifies(tmp_path):
     rows = S.summarize(_records([_run(str(tmp_path), "r1", eps)]), built)
     assert len(rows) == 1
     r = rows[0]
-    assert (r["cell"], r["n_tasks"], r["trials"], r["success"]) == ("E1-0", 2, 4, 1)
-    assert (r["excluded_unusable"], r["excluded_env_error"]) == (1, 1)
+    assert (r["cell"], r["n_tasks"], r["trials"], r["success"]) == ("E1-0", 2, 5, 1)
+    assert (r["excluded_unusable"], r["fail_env_error"]) == (1, 1)
     assert (r["fail_other_object"], r["fail_dropped"], r["fail_no_grasp"], r["fail_timeout"]) == (1, 1, 1, 3)
-    assert r["rate"] == pytest.approx(0.25)
+    assert r["rate"] == pytest.approx(0.2)
 
 
 def test_rows_follow_the_cell_order_and_runs_merge(tmp_path):
@@ -202,8 +217,8 @@ def test_cli_writes_csv_with_model_and_machine_columns(tmp_path):
 
 
 def test_003_columns_are_kept_in_order():
-    old = ("cell", "n_tasks", "trials", "excluded_unusable", "excluded_env_error", "success", "rate", "wilson_lo",
-           "wilson_hi", "fail_other_object", "fail_no_grasp", "fail_dropped", "fail_timeout")
+    old = ("cell", "n_tasks", "trials", "excluded_unusable", "success", "rate", "wilson_lo", "wilson_hi",
+           "fail_other_object", "fail_no_grasp", "fail_dropped", "fail_timeout", "fail_env_error", "baseline_success")
     assert S.COLUMNS[4:4 + len(old)] == old
     assert S.BY_TASK_COLUMNS[4:] == ("cell", "task", "usable_init", "trials", "success", "rate", "wilson_lo",
                                      "wilson_hi")
@@ -219,7 +234,7 @@ def test_by_task_rows_use_the_same_trials_as_the_cell_row(tmp_path):
     records = _records([_run(str(tmp_path), "r", eps)])
     rows = S.summarize_by_task(records, built)
     got = [(r["cell"], r["task"], r["usable_init"], r["trials"], r["success"]) for r in rows]
-    assert got == [("P-tilt", 2, 5, 2, 1), ("P-tilt", 4, 9, 1, 1)]
+    assert got == [("P-tilt", 2, 5, 2, 1), ("P-tilt", 4, 9, 2, 1)]
     assert rows[0]["rate"] == pytest.approx(0.5) and rows[0]["wilson_lo"] == pytest.approx(S.wilson(1, 2)[0])
     cell = S.summarize(records, built)[0]
     assert (cell["trials"], cell["success"]) == (sum(r["trials"] for r in rows), sum(r["success"] for r in rows))
